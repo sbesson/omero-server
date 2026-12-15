@@ -19,6 +19,7 @@ jobs:
           cache: 'gradle'
       - name: Install slice2java
         run: |
+          sudo apt-get install -y libmcpp-dev
           wget -q https://github.com/glencoesoftware/zeroc-ice-ubuntu2604-x86_64/releases/download/20260731/Ice-3.6.5-ubuntu2604-x86_64.tar.gz
           tar xf Ice-3.6.5-ubuntu2604-x86_64.tar.gz
           mv Ice-3.6.5 /opt/ice-3.6.5
