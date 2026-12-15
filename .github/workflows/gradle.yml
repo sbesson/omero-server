@@ -27,14 +27,14 @@ jobs:
       - name: Build
         run: ./gradlew build
       - name: Publish snapshot
-        if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags')
+        if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags') && github.repository_owner == 'ome'
         run: ./gradlew publish
         env:
           ARTIFACTORY_URL: https://artifacts.openmicroscopy.org/artifactory/ome.snapshots
           ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER }}
           ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD }}
       - name: Publish release
-        if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags')
+        if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags') && github.repository_owner == 'ome'
         run: ./gradlew publish
         env:
           ARTIFACTORY_URL: https://artifacts.openmicroscopy.org/artifactory/ome.releases
